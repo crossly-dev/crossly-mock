@@ -137,6 +137,12 @@ operationId no longer exists.
 
 Security reports: [private vulnerability reporting](https://github.com/crossly-dev/crossly-mock/security/advisories/new).
 
+## Links
+
+- [Create a free Crossly account](https://crossly.net/register)
+- [Sandbox and testing guide](https://crossly.net/docs/api-sandbox)
+- [All Crossly developer tools](https://github.com/crossly-dev)
+
 ## License
 
 [MIT](LICENSE). Prism is Apache-2.0.
