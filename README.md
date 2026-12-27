@@ -1,13 +1,22 @@
-# crossly-mock
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">crossly-mock</h1>
+<p align="center">A mock Crossly API server (Prism, Docker) for testing integrations without a real store, token or marketplace side effects.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly-api.svg" alt="Crossly API" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-mock/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-mock/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/crossly-mock/actions/workflows/release.yml"><img src="https://github.com/crossly-dev/crossly-mock/actions/workflows/release.yml/badge.svg" alt="release"></a>
+  <a href="https://github.com/crossly-dev/crossly-mock/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-mock" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-sandbox">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![release](https://github.com/crossly-dev/crossly-mock/actions/workflows/release.yml/badge.svg)](https://github.com/crossly-dev/crossly-mock/actions/workflows/release.yml) [![ci](https://github.com/crossly-dev/crossly-mock/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-mock/actions/workflows/ci.yml) [![image](https://img.shields.io/badge/ghcr.io-crossly--dev%2Fcrossly--mock-2496ed?logo=docker&logoColor=white)](https://github.com/crossly-dev/crossly-mock/pkgs/container/crossly-mock) [![spec](https://img.shields.io/github/v/release/crossly-dev/crossly-openapi?label=crossly-openapi)](https://github.com/crossly-dev/crossly-openapi/releases/latest) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-
-A mock [Crossly](https://crossly.net) API for testing an integration without a real store, a real token or real
-marketplace side effects. It serves the published [OpenAPI specs](https://github.com/crossly-dev/crossly-openapi)
-with [Stoplight Prism](https://github.com/stoplightio/prism): every operation answers, requests are validated, and
-responses are realistic, deterministic examples that match the schema.
-
-## Quickstart
+## Quick start
 
 ```sh
 docker run --rm -p 4010:4010 -p 4011:4011 ghcr.io/crossly-dev/crossly-mock
@@ -42,6 +51,13 @@ crossly = Crossly("crossly_pat_test", base_url="http://localhost:4010/api")
 CROSSLY_API_BASE_URL=http://localhost:4010/api CROSSLY_PAT=crossly_pat_test crossly whoami   # @crossly/cli
 ```
 
+## Overview
+
+A mock [Crossly](https://crossly.net) API for testing an integration without a real store, a real token or real
+marketplace side effects. It serves the published [OpenAPI specs](https://github.com/crossly-dev/crossly-openapi)
+with [Stoplight Prism](https://github.com/stoplightio/prism): every operation answers, requests are validated, and
+responses are realistic, deterministic examples that match the schema.
+
 ## What it does
 
 - **Auth.** A missing `Authorization: Bearer …` header gets `401`, like the real API. Any token value is accepted.
@@ -49,7 +65,7 @@ CROSSLY_API_BASE_URL=http://localhost:4010/api CROSSLY_PAT=crossly_pat_test cros
   violations, for example `GET /v1/inventory?limit=1000` (maximum 100) or a body missing required fields.
 - **Realistic examples.** The specs ship no examples, so the image build synthesizes one per operation from its
   schema, choosing values by field name (`email`, `priceCents`, `createdAt`, `sku`, `platform`, `imageUrl`…), and a few
-  hot endpoints have [curated fixtures](fixtures/) (`getMe`, `listInventory`, `listOrders`, `getBuyerProfile`,
+  hot endpoints have [curated fixtures](https://github.com/crossly-dev/crossly-mock/tree/main/fixtures) (`getMe`, `listInventory`, `listOrders`, `getBuyerProfile`,
   `listBuyerCatalogSearch`). Every example is validated against its schema at build time; responses are the same on
   every call, so tests can assert on them.
 - **CORS on** (any origin, preflights answered), for browser apps.
@@ -101,12 +117,12 @@ services:
 | `0.1.0` (etc.) | built from [crossly-openapi](https://github.com/crossly-dev/crossly-openapi/releases) `v0.1.0`; pin this to keep the API surface fixed |
 | `sha-<commit>` | an exact build of this repo |
 
-Images are `linux/amd64` and `linux/arm64` (Apple silicon, Graviton). A [daily workflow](.github/workflows/release.yml)
+Images are `linux/amd64` and `linux/arm64` (Apple silicon, Graviton). A [daily workflow](https://github.com/crossly-dev/crossly-mock/blob/main/.github/workflows/release.yml)
 rebuilds when crossly-openapi publishes a new spec version or this repo's image sources change. Every release:
 
 1. downloads the specs from the crossly-openapi release and verifies their attestation (they must come from that
    repo's release workflow),
-2. builds amd64 and runs the [smoke test](scripts/smoke.mjs): named checks (auth, validation, CORS, curated values)
+2. builds amd64 and runs the [smoke test](https://github.com/crossly-dev/crossly-mock/blob/main/scripts/smoke.mjs): named checks (auth, validation, CORS, curated values)
    plus a sweep of **every GET operation of both APIs**, each answering `2xx` with a schema-valid body,
 3. pushes the multi-arch image with BuildKit SBOM + provenance, and GitHub attestations (SLSA provenance and an SPDX
    SBOM) stored in the registry,
@@ -145,4 +161,14 @@ Security reports: [private vulnerability reporting](https://github.com/crossly-d
 
 ## License
 
-[MIT](LICENSE). Prism is Apache-2.0.
+[MIT](https://github.com/crossly-dev/crossly-mock/blob/main/LICENSE). Prism is Apache-2.0.
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
